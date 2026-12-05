@@ -107,13 +107,13 @@ class hooks_ksf_FA_Documents extends hooks
      * Register module menus under Documents application
      */
     function install_options($app) {
-        if ($app->id == 'orders' && method_exists($this, 'add_module_app')) {
-            $this->add_module_app('documents', _("Documents"), 'modules/ksf_FA_Documents/index.php?view=documents', SA_ksf_FA_DocumentsVIEW);
-            $this->add_module_app('document_attachments', _("Attachments"), 'modules/ksf_FA_Documents/index.php?view=attachments', SA_ksf_FA_DocumentsVIEW);
-            $this->add_module_app('document_acknowledgments', _("Acknowledgments"), 'modules/ksf_FA_Documents/index.php?view=acknowledgments', SA_ksf_FA_DocumentsVIEW);
-            $this->add_module_app('document_versions', _("Versions"), 'modules/ksf_FA_Documents/index.php?view=versions', SA_ksf_FA_DocumentsVIEW);
-            $this->add_module_app('document_links', _("Links"), 'modules/ksf_FA_Documents/index.php?view=links', SA_ksf_FA_DocumentsVIEW);
-            $this->add_module_app('document_config', _("Documents Config"), 'modules/ksf_FA_Documents/index.php?view=config', SA_ksf_FA_DocumentsMANAGE);
+        if ($app->id == 'orders') {
+            $app->add_rapp_function(0, 'documents', _("Documents"), 'modules/ksf_FA_Documents/index.php?view=documents', SA_ksf_FA_DocumentsVIEW);
+            $app->add_rapp_function(0, 'document_attachments', _("Attachments"), 'modules/ksf_FA_Documents/index.php?view=attachments', SA_ksf_FA_DocumentsVIEW);
+            $app->add_rapp_function(0, 'document_acknowledgments', _("Acknowledgments"), 'modules/ksf_FA_Documents/index.php?view=acknowledgments', SA_ksf_FA_DocumentsVIEW);
+            $app->add_rapp_function(0, 'document_versions', _("Versions"), 'modules/ksf_FA_Documents/index.php?view=versions', SA_ksf_FA_DocumentsVIEW);
+            $app->add_rapp_function(0, 'document_links', _("Links"), 'modules/ksf_FA_Documents/index.php?view=links', SA_ksf_FA_DocumentsVIEW);
+            $app->add_rapp_function(0, 'document_config', _("Documents Config"), 'modules/ksf_FA_Documents/index.php?view=config', SA_ksf_FA_DocumentsMANAGE);
         }
     }
 
